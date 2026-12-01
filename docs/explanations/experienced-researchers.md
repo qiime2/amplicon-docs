@@ -68,7 +68,7 @@ Sample ids must be unique, and the column header for the first column should be 
 The metadata file format is defined in *Using QIIME 2* [here](xref:using-rachis-target#metadata-formatting-reference).
 You can find an example in *Reviewing sample metadata and running a QIIME 2 command* in the [*Gut-to-Soil Tutorial*](#gut-to-soil-tutorial).
 
-<!-- TODO: link that section of the embedded gut-to-soil tutorial directly once mystmd keeps headings' labels in embedded content (today they get generated ids); issue to be filed with the MyST team. -->
+% TODO: link that section of the embedded gut-to-soil tutorial directly once mystmd keeps headings' labels in embedded content (today they get generated ids); issue to be filed with the MyST team.
 
 ### Importing data into QIIME 2: `qiime tools import`
 
@@ -159,7 +159,7 @@ Both DADA2 and deblur perform quality filtering, denoising, and chimera removal,
 That said, the deblur developers recommend doing an initial quality screen - this is illustrated in *Option 2: Deblur* in the [*Moving Pictures tutorial*](#moving-pictures-tutorial).
 No quality filtering step is required before running DADA2.
 
-<!-- TODO: link the "Option 2: Deblur" section of the embedded Moving Pictures tutorial directly once mystmd keeps headings' labels in embedded content (today they get generated ids); issue to be filed with the MyST team. -->
+% TODO: link the "Option 2: Deblur" section of the embedded Moving Pictures tutorial directly once mystmd keeps headings' labels in embedded content (today they get generated ids); issue to be filed with the MyST team.
 
 Both methods have an option to truncate your reads to a constant length (which occurs prior to denoising).
 In DADA2, this is the `--p-trunc-len` parameter; in deblur it's the `--p-trim-length` parameter.
@@ -231,7 +231,7 @@ This method needs a pre-trained model to classify the sequences.
 You can either download one of the pre-trained taxonomy classifiers from our [data resources page](https://library.qiime2.org/data-resources), or train one yourself as described in *Training a taxonomic classifier* in the [*Gut-to-Soil Tutorial*](#gut-to-soil-tutorial) and in the [RESCRIPt tutorials](https://github.com/bokulich-lab/RESCRIPt#using-rescript).
 [`rescript`](#q2-plugin-rescript) provides many utilities that can help you access and prepare data for use in building your own taxonomic reference databases and classifiers.
 
-<!-- TODO: link the "Training a taxonomic classifier" section of the embedded gut-to-soil tutorial directly once mystmd keeps headings' labels in embedded content (today they get generated ids); issue to be filed with the MyST team. -->
+% TODO: link the "Training a taxonomic classifier" section of the embedded gut-to-soil tutorial directly once mystmd keeps headings' labels in embedded content (today they get generated ids); issue to be filed with the MyST team.
 
 ## Generating phylogenetic trees
 

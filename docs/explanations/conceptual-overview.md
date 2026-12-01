@@ -302,7 +302,7 @@ The [`rescript` plugin](#q2-plugin-rescript) also contains many tools that can b
 Most users don't need to train their own classifiers however, as the QIIME 2 developers [provide classifiers to the public for common marker genes in the QIIME 2 Library](https://library.qiime2.org/data-resources).
 🎅🎁🎅🎁🎅🎁
 
-<!-- TODO: link the "Training a taxonomic classifier" section of the embedded gut-to-soil tutorial directly once mystmd keeps headings' labels in embedded content (today they get generated ids); issue to be filed with the MyST team. -->
+% TODO: link the "Training a taxonomic classifier" section of the embedded gut-to-soil tutorial directly once mystmd keeps headings' labels in embedded content (today they get generated ids); issue to be filed with the MyST team.
 
 #### Environment-weighted classifiers
 Typical Naive Bayes classifiers treat all reference sequences as being equally likely to be observed in a sample.

@@ -91,7 +91,7 @@ This file should be easy for your sequencing center to generate for you, so you 
 
 ::::{margin}
 :::{tip}
-[`fq-manifestor`](https://github.com/gregcaporaso/fq-manifestor) is a script that may help you generate fastq manifest files.
+[`fq-manifestor`](https://gregcaporaso.github.io/fq-manifestor-web/) is a web tool that may help you generate fastq manifest files.
 :::
 ::::
 

@@ -259,7 +259,7 @@ Relevant plugins:
 At this point, you should be ready to analyze your feature table to answer your scientific questions.
 QIIME 2 offers multiple built-in functions to analyze your data.
 If you don't find what you're looking for, you can also [export your data](#how-to-export) for analysis with other tools.
-The [](#moving-pictures-tutorial) has good examples of the types of visualizations and statistics that you can apply to your data.
+The [](#gut-to-soil-tutorial) has good examples of the types of visualizations and statistics that you can apply to your data.
 
 Some of those include:
 - [generating taxonomic composition barplots](#q2-action-taxa-barplot),

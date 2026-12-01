@@ -19,8 +19,15 @@
   whether an old-docs address was ever a real page or file, so its text for them
   is conditional ("if the old documentation had a page or file at ...").
 
-  Read the Docs takes this page from the default version (`stable`), so a change
-  here reaches production only when the `stable` tag moves.
+  For an old plugin, action or tutorial page, the script also suggests the
+  corresponding page of the current docs (a plugin's reference page, or the entry
+  in the script's TUTORIALS table), after checking with a request to this site
+  that the page exists in the version being served; for an old plugin page whose
+  plugin has no reference page here, it points to the rachis Library instead.
+
+  Read the Docs takes this page from the default version (`stable`), which the
+  direct-upload workflow updates on every push to the newest release branch, so a
+  change here reaches production once it is on that branch.
 -->
 <html lang="en">
 <head>
@@ -62,6 +69,9 @@
 		font-size: 0.95em;
 		overflow-wrap: anywhere;
 	}
+	#suggestion-link {
+		overflow-wrap: anywhere;
+	}
 	/* Sections switched on by the script below. */
 	.old-only {
 		display: none;
@@ -97,7 +107,10 @@
 		<p>The address you followed: <code id="old-url"></code></p>
 
 		<h2>Interested in the most up-to-date documentation?</h2>
-		<p>Start from the <a href="/">documentation home page</a>. If you can't find what you were looking for there, ask on the <a href="https://forum.qiime2.org">QIIME 2 Forum</a>.</p>
+		<!-- One of these two is switched on by the script for old plugin, action and tutorial pages. -->
+		<p id="suggestion" hidden>You might find the information you're looking for in the most recent version of the documentation at: <a id="suggestion-link"></a>.</p>
+		<p id="library" hidden>The <a href="https://news.rachis.org/en/latest/glossary/#term-plugin">plugin</a> you're looking for doesn't seem to be included in QIIME 2. You may be able to find it on the <a href="https://news.rachis.org/en/latest/glossary/#term-rachis-library"><code>rachis</code> Library</a> instead at <a href="https://library.rachis.org">https://library.rachis.org</a>.</p>
+		<p><span id="start">Start</span> from the <a href="/">documentation home page</a>. If you can't find what you were looking for there, ask on the <a href="https://forum.qiime2.org">QIIME 2 Forum</a>.</p>
 
 		<h2>Need something from the old documentation?</h2>
 		<p>A complete copy of the old documentation, including every release with its tutorial data files, is archived on Zenodo, with a separate download for each release. The record explains how to browse a release on your own computer.</p>
@@ -116,6 +129,25 @@
 	// A release (/2024.10/...) or the Jupyter Book tutorials (/jupyterbooks/...).
 	var OLD_PATH = /^\/(2\.0\.\d+|20\d\d\.\d+|jupyterbooks)(\/.*)?$/;
 
+	// Old tutorials (/<release>/tutorials/<name>/) with a counterpart in the current
+	// docs: a path in the version being served (checked before it is suggested), or
+	// a full URL on another site (not checked). Tutorials not listed get no suggestion.
+	var TUTORIALS = {
+		'overview': 'explanations/conceptual-overview/',
+		'moving-pictures': 'tutorials/gut-to-soil/',
+		'moving-pictures-usage': 'tutorials/gut-to-soil/',
+		'importing': 'how-to-guides/how-to-import/',
+		'exporting': 'how-to-guides/how-to-export/',
+		'metadata': 'https://use.rachis.org/en/stable/references/metadata/',
+		'feature-classifier': 'https://gut-to-soil-tutorial.readthedocs.io/en/stable/gut-to-soil-16s-tutorial/#training-a-taxonomic-classifier',
+		'otu-clustering': 'how-to-guides/cluster-reads-into-otus/',
+		'chimera': 'how-to-guides/filter-chimeric-sequences/',
+		'phylogeny': 'how-to-guides/infer-phylogenies/',
+		'longitudinal': 'how-to-guides/longitudinal-comparisons/',
+		'sample-classifier': 'how-to-guides/predict-sample-metadata/',
+		'qiime2-for-experienced-microbiome-researchers': 'explanations/experienced-researchers/'
+	};
+
 	// Old links usually arrive at the top level, where Read the Docs serves the
 	// default version's 404 page. Some arrive under a /<language>/<version>/ prefix
 	// instead: pull-request previews (*.readthedocs.build) serve everything there,
@@ -123,10 +155,17 @@
 	// /<language>/<default version>/<page>/. So when the path isn't an old-docs
 	// address, drop such a prefix and try again; the current docs have no
 	// directories named like old-docs ones, so nothing current is caught.
+	// Suggestions come from the version named by such a prefix (a preview's
+	// /en/<PR number>, or /en/stable), otherwise from stable.
+	var base = '/en/stable';
 	var path = location.pathname;
 	var match = path.match(OLD_PATH);
 	if (!match) {
-		path = path.replace(/^\/[^\/]+\/[^\/]+(?=\/)/, '');
+		var prefix = path.match(/^\/[^\/]+\/[^\/]+(?=\/)/);
+		if (prefix) {
+			path = path.slice(prefix[0].length);
+			base = prefix[0];
+		}
 		match = path.match(OLD_PATH);
 	}
 	if (!match) {
@@ -153,6 +192,61 @@
 	// <release>/...) and jupyterbooks.zip (holding jupyterbooks/...).
 	document.getElementById('archive-file').textContent = top + '.zip';
 	document.getElementById('archive-path').textContent = top + rest;
+
+	if (top !== 'jupyterbooks') {
+		suggest(rest.replace(/\/index\.html$/, '/').replace(/\.html$/, '/'));
+	}
+
+	// Suggest the current page for an old plugin page (/plugins/available/<plugin>/),
+	// action page (.../<plugin>/<action>/; old releases wrote actions with
+	// underscores, the current anchors use hyphens), plugin list or listed tutorial.
+	// A page of this site is suggested only if this version has it, with an action's
+	// anchor only if the plugin's page has that anchor, so the suggestion appears a
+	// moment after the page loads.
+	function suggest(page) {
+		var m, target, url, anchor;
+		var plugin = false;
+		if ((m = page.match(/^\/tutorials\/([^\/]+)\/$/)) && TUTORIALS.hasOwnProperty(m[1])) {
+			target = TUTORIALS[m[1]];
+		} else if ((m = page.match(/^\/plugins\/available\/([^\/]+)\/(?:([^\/]+)\/)?$/))) {
+			target = 'references/plugins/' + m[1] + '/';
+			if (m[2]) {
+				target += '#q2-action-' + m[1] + '-' + m[2].replace(/_/g, '-');
+			}
+			plugin = true;
+		} else if (/^\/plugins\/(available\/)?$/.test(page)) {
+			target = 'references/available-plugins/';
+		} else {
+			return;
+		}
+		if (/^https?:\/\//.test(target)) {
+			show('suggestion', target);
+			return;
+		}
+		url = base + '/' + target.split('#')[0];
+		anchor = target.split('#')[1];
+		fetch(url, {credentials: 'omit'}).then(function (response) {
+			if (response.ok) {
+				return response.text().then(function (html) {
+					var found = anchor && html.indexOf('id="' + anchor + '"') !== -1;
+					show('suggestion', location.origin + url + (found ? '#' + anchor : ''));
+				});
+			}
+			if (response.status === 404 && plugin) {
+				show('library');
+			}
+		}).catch(function () {});
+	}
+
+	function show(id, url) {
+		if (url) {
+			var link = document.getElementById('suggestion-link');
+			link.href = url;
+			link.textContent = url;
+		}
+		document.getElementById(id).hidden = false;
+		document.getElementById('start').textContent = 'Otherwise, start';
+	}
 })();
 </script>
 </body>

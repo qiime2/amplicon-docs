@@ -14,9 +14,8 @@ Several downstream diversity metrics, available within [QIIME 2](https://qiime2.
 Well, there are two phylogeny-based approaches we can use.
 Deciding upon which to use is largely dependent on your study questions:
 
-1. A reference-based [fragment insertion](https://doi.org/10.1128/mSystems.00021-18) approach.
-   Which, is likely the ideal choice.
-   Especially, if your reference phylogeny (and associated representative sequences) encompass neighboring relatives of which your sequences can be reliably inserted.
+1. A reference-based [fragment insertion](https://doi.org/10.1128/mSystems.00021-18) approach which is likely the ideal choice.
+   That is especially true if your reference phylogeny (and associated representative sequences) encompass neighboring relatives of which your sequences can be reliably inserted.
    Any sequences that do not match well enough to the reference are not inserted.
    For example, this approach may not work well if your data contain sequences that are not well represented within your reference phylogeny (e.g. missing clades, etc.).
    For an example, see [](#infer-phylogenies-fragment-insertion) below.
@@ -453,13 +452,6 @@ Rather than run one or more of the following QIIME 2 commands listed below:
 4. `qiime phylogeny midpoint-root ...`
 
 We can make use of the pipeline [align-to-tree-mafft-fasttree](#q2-action-phylogeny-align-to-tree-mafft-fasttree) to automate the above four steps in one go.
-Here is the description taken from the pipeline help doc:
-
-> This pipeline will start by creating a sequence alignment using MAFFT, after which any alignment columns that are phylogenetically uninformative or ambiguously aligned will be removed (masked).
-> The resulting masked alignment will be used to infer a phylogenetic tree and then subsequently rooted at its midpoint.
-> Output files from each step of the pipeline will be saved.
-> This includes both the unmasked and masked MAFFT alignment from q2-alignment methods, and both the rooted and unrooted phylogenies from q2-phylogeny methods.
-
 This can all be accomplished by simply running the following:
 
 :::{describe-usage}

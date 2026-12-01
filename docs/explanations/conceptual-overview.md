@@ -2,7 +2,7 @@
 # Conceptual overview of marker gene (i.e., amplicon) data analysis
 
 :::{note}
-This document was partially updated when transferred from `https://docs.qiime2.org` (1-6 March 2025), but [some improvements should still be made to highlight the most recent methods](https://github.com/qiime2/amplicon-docs/issues/7).
+This document was partially updated in March 2025, but [some improvements should still be made to highlight the most recent methods](https://github.com/qiime2/amplicon-docs/issues/7).
 :::
 
 This is a guide for novice QIIME 2 users, and particularly for those who are new to microbiome research.
@@ -17,7 +17,7 @@ Welcome all newcomers! 👋
 This guide will give you a conceptual overview of many of the [plugins and actions](#getting-started:plugins) available in QIIME 2, and guide you to relevant documentation for deeper exploration.
 As an *Explanation* article, this document doesn't provide specific commands to run, but rather discusses at a higher level what your analysis workflow might entail.
 If you want specific commands that you can run and then adapt for your own work, our *Tutorial* articles are more aligned with what you're looking for.
-We generally recommend starting with the [](#moving-pictures-tutorial).
+We generally recommend starting with the [](#gut-to-soil-tutorial).
 
 Consider this document to be your treasure map: QIIME 2 actions are the stepping stones on your path, and the flowcharts below will tell you where all the goodies are buried.
 🗺️
@@ -159,7 +159,7 @@ Usually only one of the different demultiplexing actions available in `q2-demux`
 Read more about demultiplexing and give it a spin with the [](#moving-pictures-tutorial).
 That tutorials covers the Earth Microbiome Project format data.
 
-If instead you have barcodes and primers in-line in your reads, see the [cutadapt tutorials](https://forum.qiime2.org/t demultiplexing-and-trimming-adapters-from-reads-with-q2-cutadapt/2313) for using the demux methods in `q2-cutadapt`.
+If instead you have barcodes and primers in-line in your reads, see the [cutadapt tutorials](https://forum.qiime2.org/t/demultiplexing-and-trimming-adapters-from-reads-with-q2-cutadapt/2313) for using the demux methods in `q2-cutadapt`.
 
 Have dual-indexed reads or mixed-orientation reads or some other unusual format?
 Search the [QIIME 2 Forum](https://forum.qiime2.org) for advice.
@@ -198,7 +198,7 @@ Let's start with denoising, which is depicted on the right-hand side of {ref}`ov
 
 The denoising methods currently available in QIIME 2 include [DADA2](https://doi.org/10.1038/nmeth.3869) and [Deblur](https://doi.org/10.1128/msystems.00191-16).
 You can learn more about those methods by reading the original publications for each.
-Examples of using both are presented in [](#moving-pictures-tutorial).
+An example of using DADA2 is presented in the [](#gut-to-soil-tutorial).
 Note that deblur (and also `vsearch dereplicate-sequences`) should be preceded by [basic quality-score-based filtering](https://doi.org/10.1038/nmeth.2276), but this is unnecessary for DADA2.
 Both Deblur and DADA2 contain internal chimera checking methods and abundance filtering, so additional filtering should not be necessary following these methods.
 🦁🐐🐍
@@ -227,7 +227,7 @@ All should be preceded by [basic quality-score-based filtering](https://doi.org/
 🙈🙉🙊
 
 [](#cluster-reads-into-otus) demonstrates use of several `q2-vsearch` clustering methods.
-Don't forget to read the [chimera filtering tutorial](https://docs.qiime2.org/2024.10/tutorials/chimera/) as well.
+Don't forget to read [](#filter-chimeric-sequences) as well.
 
 (otu-warning)=
 :::{warning}
@@ -297,10 +297,12 @@ Classifier training is **reference database- and marker-gene-specific** and only
 
 #### Training your own feature classifiers.
 If you're working with an uncommon marker gene, you may need to train your own feature classifier.
-This is possible following the steps in the [classifier training tutorial](https://docs.qiime2.org/2024.10/tutorials/feature-classifier/).
-The [`rescript` plugin](../references/plugin-reference/plugins/rescript) also contains many tools that can be useful in preparing reference data for training classifiers.
+This is possible following the steps in *Training a taxonomic classifier* in the [](#gut-to-soil-tutorial) and in the [RESCRIPt tutorials](https://github.com/bokulich-lab/RESCRIPt#using-rescript).
+The [`rescript` plugin](#q2-plugin-rescript) also contains many tools that can be useful in preparing reference data for training classifiers.
 Most users don't need to train their own classifiers however, as the QIIME 2 developers [provide classifiers to the public for common marker genes in the QIIME 2 Library](https://library.qiime2.org/data-resources).
 🎅🎁🎅🎁🎅🎁
+
+% TODO: link the "Training a taxonomic classifier" section of the embedded gut-to-soil tutorial directly once mystmd keeps headings' labels in embedded content (today they get generated ids); issue to be filed with the MyST team.
 
 #### Environment-weighted classifiers
 Typical Naive Bayes classifiers treat all reference sequences as being equally likely to be observed in a sample.
@@ -328,7 +330,7 @@ If you want to hang some numbers on there, [check out our benchmarks](https://do
 Generally at least 8 GB of RAM are required, though 16GB is better.
 The is generally related to the size of the reference database, and in some cases 32 GB of RAM or more are required.
 
-Examples of using `classify-sklearn` are shown in the [](#moving-pictures-tutorial).
+Examples of using `classify-sklearn` are shown in the [](#gut-to-soil-tutorial).
 {ref}`overview-taxonomy` should make the other classifier methods reasonably clear.
 
 All classifiers produce a `FeatureData[Taxonomy]` artifact, tabulating the taxonomic annotation for each query sequence.
@@ -351,7 +353,7 @@ Here are some popular actions that are enabled by having a `FeatureData[Taxonomy
 1. **Filter your feature table and feature sequences** to remove certain taxonomic groups.
    This is useful for removing known contaminants or non-target groups, e.g., host DNA including mitochondrial or chloroplast sequences.
    It can also be useful for focusing on specific groups for deeper analysis.
-   See the [filtering tutorial](https://docs.qiime2.org/2024.10/tutorials/filtering/) for more details and examples. 🌿🐀
+   See [`taxa filter-table`](#q2-action-taxa-filter-table), [`taxa filter-seqs`](#q2-action-taxa-filter-seqs), and [this QIIME 2 Forum post on filtering organelle sequences](https://forum.qiime2.org/t/using-multiple-taxonomy-classifiers-for-comparison-or-in-filtering-workflows/34349) for more details and examples. 🌿🐀
 
 ## Sequence alignment and phylogenetic reconstruction
 
@@ -359,7 +361,7 @@ Some diversity metrics - notably [Faith's Phylogenetic Diversity (PD)](https://d
 If you are sequencing phylogenetic markers (e.g., 16S rRNA genes), you can build a phylogenetic tree that can be used for computing these metrics.
 
 The different options for aligning sequences and producing a phylogeny are shown in the flowchart below, and can be classified as *de novo* or reference-based.
-For a detailed discussion of alignment and phylogeny building, see the [q2-phylogeny tutorial](https://docs.qiime2.org/2024.10/tutorials/phylogeny/) and [q2-fragment-insertion](https://doi.org/10.1128/mSystems.00021-18).
+For a detailed discussion of alignment and phylogeny building, see [](#infer-phylogenies) and [q2-fragment-insertion](https://doi.org/10.1128/mSystems.00021-18).
 🌳
 
 :::{figure} ../_static/overview-alignment-phylogeny.png
@@ -385,7 +387,7 @@ Alpha diversity measures the level of diversity within individual samples.
 Beta diversity measures assess the dissimilarity between samples.
 We can then use this information to statistically test whether alpha diversity is different between groups of samples (indicating, for example, that those groups have more/less species richness) and whether beta diversity is greater across groups (indicating, for example, that samples within a group are more similar to each other than those in another group, suggesting that membership within these groups is shaping the microbial composition of those samples).
 
-Different types of diversity analyses in QIIME 2 are exemplified in the [](#moving-pictures-tutorial).
+Different types of diversity analyses in QIIME 2 are exemplified in the [](#gut-to-soil-tutorial).
 The actions used to generate diversity artifacts are shown in {ref}`overview-diversity`, and many other tools can operate on these results.
 
 :::{figure} ../_static/overview-diversity.png
@@ -408,20 +410,15 @@ These are:
   Learn more about ordination in [*Ordination Methods for Ecologists*](https://ordination.okstate.edu/) and in the [*Machine learning in bioinformatics*](https://readiab.org/machine-learning.html) section of *An Introduction to Applied Bioinformatics*](https://doi.org/10.21105/jose.00027).
 
 :::{tip} q2-boots: bootstrapped and rarefaction-based microbiome diversity analysis
-A [stand-alone plugin](xref:rachis-glossary-target#term-stand-alone-plugin), [`q2-boots`](https://library.qiime2.org/plugin/caporaso-lab/q2-boots) has recently (as of March 2025) been released that facilitates bootstrapped and rarefaction-based diversity analysis.
+[`q2-boots`](#q2-plugin-boots) is a relatively new QIIME 2 plugin that facilitates bootstrapped and rarefaction-based diversity analysis.
 The actions in this plugin are intended to mirror those in `q2-diversity`, and the results are more robust than those generated by `q2-diversity` because they integrate all of the observed microbiome data.
 To learn more about this, refer to [Raspet *et al.* (2025)](https://doi.org/10.12688/f1000research.156295.1).
 The artifacts generated by `q2-boots` are intended to be used anywhere that the artifacts generated by `q2-diversity` are used.
-
-Some optimization of the methods in this plugin is still in progress, and as a result this isn't yet part of the amplicon distribution.
-It can however be installed on top of the amplicon distribution following [its install instructions on the QIIME 2 Library](https://library.qiime2.org/plugin/caporaso-lab/q2-boots).
-Try it out!
-🥾
 :::
 
 These are the main diversity-related artifacts.
 We can re-use these data in [all sorts of downstream analyses](#fun-with-feature-tables), or in the various actions of `q2-diversity` shown in the flowchart.
-Many of these actions are demonstrated in the [](#moving-pictures-tutorial) so head on over there to learn more!
+Many of these diversity metrics are discussed and computed in the [](#gut-to-soil-tutorial), though there using the [`q2-boots`](#q2-plugin-boots) plugin, so head on over there to learn more!
 
 Note that there are [many different alpha- and beta-diversity metrics](https://forum.qiime2.org/t/alpha-and-beta-diversity-explanations-and-commands/2282) that are available in QIIME 2.
 To learn more (and figure out whose paper you should be citing!), check out that neat resource, which was contributed by a friendly QIIME 2 user to enlighten all of us.
@@ -448,16 +445,18 @@ Flowchart of "downstream" analysis workflows in QIIME 2.
 Specifically, gneiss was deprecated and is no longer part of the *amplicon distribution*.
 :::
 
-We are only going to give a brief overview, since each of these analyses
-has its own in-depth tutorial to guide us:
+We are only going to give a brief overview, since several of these analyses
+have their own in-depth guides:
 
 - **Analyze longitudinal data:**
   `q2-longitudinal` is a plugin for performing statistical analyses of [longitudinal experiments](https://en.wikipedia.org/wiki/Longitudinal_study), i.e., where samples are collected from individual patients/subjects/sites repeatedly over time.
   This includes longitudinal studies of alpha and beta diversity, and some really awesome, interactive plots.
+  [](#longitudinal-comparisons) demonstrates its use.
 📈🍝
  - **Predict the future (or the past) 🔮:**
    `q2-sample-classifier` is a plugin for machine-learning 🤖 analyses of feature data.
    Both classification and regression models are supported.
+   [](#predict-sample-metadata) demonstrates its use.
    This allows you to do things like:
  - predict sample metadata as a function of feature data (e.g., can we use a fecal sample to [predict cancer susceptibility](https://dx.doi.org/10.1128%2FmSphere.00001-15)?
    Or [predict wine quality](https://doi.org/10.1128/mbio.00631-16) based on the microbial composition of grapes before fermentation?).
@@ -474,7 +473,7 @@ has its own in-depth tutorial to guide us:
   👾👾👾
 
 - **Evaluate and control data quality:**
-  `q2-quality-control` is a plugin for evaluating and controlling sequence data quality.
+  [`q2-quality-control`](#q2-plugin-quality-control) is a plugin for evaluating and controlling sequence data quality.
   This includes actions that:
  - test the accuracy of different bioinformatic or molecular methods, or of run-to-run quality variation.
    These actions are typically used if users have samples with known compositions, e.g., [mock communities](http://mockrobiota.caporasolab.us/), since accuracy is calculated as the similarity between the observed and expected compositions, sequences, etc.
@@ -486,7 +485,7 @@ has its own in-depth tutorial to guide us:
 And that's just a brief overview!
 QIIME 2 continues to grow, so stay tuned for more plugins in future releases 📻, and keep your [eyes peeled](https://library.qiime2.org) for [stand-alone plugins](xref:rachis-glossary-target#term-stand-alone-plugin) that will continue to expand the functionality availability in QIIME 2.
 
-A good next step is to work through the [](#moving-pictures-tutorial), if you haven't done so already.
+A good next step is to work through the [](#gut-to-soil-tutorial), if you haven't done so already.
 That will help you learn how to actually use all of the functionality discussed here on real microbiome sequence data.
 
 Now go forth an have fun!

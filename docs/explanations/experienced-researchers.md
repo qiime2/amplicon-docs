@@ -66,7 +66,9 @@ Briefly, the data should be in a tab-separated text file (`.tsv`), where the fir
 Sample ids must be unique, and the column header for the first column should be `sample-id` or `id` (there are a few other options as well).
 
 The metadata file format is defined in *Using QIIME 2* [here](xref:using-rachis-target#metadata-formatting-reference).
-You can find an example in the *Gut-to-Soil Tutorial* [here](xref:gut-to-soil-target#gut-to-soil-tutorial:sample-metadata).
+You can find an example in *Reviewing sample metadata and running a QIIME 2 command* in the [*Gut-to-Soil Tutorial*](#gut-to-soil-tutorial).
+
+% TODO: link that section of the embedded gut-to-soil tutorial directly once mystmd keeps headings' labels in embedded content (today they get generated ids); issue to be filed with the MyST team.
 
 ### Importing data into QIIME 2: `qiime tools import`
 
@@ -154,8 +156,10 @@ DADA2 and deblur are currently the two denoising methods available in QIIME 2 an
 #### Preparing data for denoising
 
 Both DADA2 and deblur perform quality filtering, denoising, and chimera removal, so you shouldn't need to perform any quality screening prior to running them.
-That said, the deblur developers recommend doing an initial quality screen - this is illustrated in the *Moving Pictures tutorial's* [Deblur section](xref:moving-pictures-target#deblur).
+That said, the deblur developers recommend doing an initial quality screen - this is illustrated in *Option 2: Deblur* in the [*Moving Pictures tutorial*](#moving-pictures-tutorial).
 No quality filtering step is required before running DADA2.
+
+% TODO: link the "Option 2: Deblur" section of the embedded Moving Pictures tutorial directly once mystmd keeps headings' labels in embedded content (today they get generated ids); issue to be filed with the MyST team.
 
 Both methods have an option to truncate your reads to a constant length (which occurs prior to denoising).
 In DADA2, this is the `--p-trunc-len` parameter; in deblur it's the `--p-trim-length` parameter.
@@ -224,8 +228,10 @@ The first approach involves aligning reads to reference databases directly:
 
 The second approach uses a machine learning classifier to assign likely taxonomies to reads, and can be used through [`classify-sklearn`](q2-method-feature-classifier-classify-sklearn).
 This method needs a pre-trained model to classify the sequences.
-You can either download one of the pre-trained taxonomy classifiers from our [data resources page](https://library.qiime2.org/data-resources), or train one yourself as described in [*Training feature classifiers with q2-feature-classifier*](https://docs.qiime2.org/2024.10/tutorials/feature-classifier/).[^new-classifier-training-docs-coming-soon]
+You can either download one of the pre-trained taxonomy classifiers from our [data resources page](https://library.qiime2.org/data-resources), or train one yourself as described in *Training a taxonomic classifier* in the [*Gut-to-Soil Tutorial*](#gut-to-soil-tutorial) and in the [RESCRIPt tutorials](https://github.com/bokulich-lab/RESCRIPt#using-rescript).
 [`rescript`](#q2-plugin-rescript) provides many utilities that can help you access and prepare data for use in building your own taxonomic reference databases and classifiers.
+
+% TODO: link the "Training a taxonomic classifier" section of the embedded gut-to-soil tutorial directly once mystmd keeps headings' labels in embedded content (today they get generated ids); issue to be filed with the MyST team.
 
 ## Generating phylogenetic trees
 
@@ -255,7 +261,7 @@ Relevant plugins:
 At this point, you should be ready to analyze your feature table to answer your scientific questions.
 QIIME 2 offers multiple built-in functions to analyze your data.
 If you don't find what you're looking for, you can also [export your data](#how-to-export) for analysis with other tools.
-The [](#moving-pictures-tutorial) has good examples of the types of visualizations and statistics that you can apply to your data.
+The [](#gut-to-soil-tutorial) has good examples of the types of visualizations and statistics that you can apply to your data.
 
 Some of those include:
 - [generating taxonomic composition barplots](#q2-action-taxa-barplot),
@@ -285,6 +291,3 @@ Some cool new plugins (as of 28 February 2025) include:
  `q2-boots` allows you to make diversity estimates based on all of your data.
 
 Have fun! 😎
-
-[^new-classifier-training-docs-coming-soon]: As of 7 April 2025, we are currently planning a re-write of our documentation for training feature classifiers.
- More on this topic is coming soon!

@@ -2,8 +2,6 @@
 # How to import data for use with QIIME 2
 
 :::{warning}
-Transfer of this document from `https://docs.qiime2.org` is in progress (as of 17 March 2025). 🪚
-
 The goal of this document is to provide specific examples on how to carry out the most commonly used imports of data into QIIME 2 Artifacts.
 It's challenging to compile this though, because I don't have good data on the frequency at which the different imports are used.[^import-statistics]
 I'm therefore going to consider this document a work in progress, focusing on compiling the most relevant information in consultation with users and developers, and based on [the most viewed forum posts on importing](https://forum.qiime2.org/tag/import?ascending=false&order=views).
@@ -91,11 +89,11 @@ This file should be easy for your sequencing center to generate for you, so you 
 
 ::::{margin}
 :::{tip}
-[`fq-manifestor`](https://github.com/gregcaporaso/fq-manifestor) is a script that may help you generate fastq manifest files.
+[`fq-manifestor`](https://gregcaporaso.github.io/fq-manifestor-web/) is a web tool that may help you generate fastq manifest files.
 :::
 ::::
 
-A fastq manifest file is a type of [sample metadata file](xref:using-rachis-target#metadata-formatting-reference) that maps sample identifiers to one or two absolute filepaths pointing at `.fastq.gz` (or `.fastq`) files, depending on whether you're importing data from a single- or paried-end run.
+A fastq manifest file is a type of [sample metadata file](xref:using-rachis-target#metadata-formatting-reference) that maps sample identifiers to one or two absolute filepaths pointing at `.fastq.gz` (or `.fastq`) files, depending on whether you're importing data from a single- or paired-end run.
 
 ::::{margin}
 :::{tip}
@@ -126,11 +124,11 @@ sample-2  /scratch/microbiome/sample2_R1.fastq.gz  /scratch/microbiome/sample2_R
 ::::
 :::::
 
-You're almost certainly interested in one of two variants of this format: one for single-end read data and one for pair-end read data.
+You're almost certainly interested in one of two variants of this format: one for single-end read data and one for paired-end read data.
 
 ::::{margin}
 :::{warning}
-If you're working with data generated roughly in 2020 or earlier, you may need to know the [PHRED offset](http://scikit-bio.org/docs/latest/generated/skbio.io.format.fastq.html#quality-score-variants) used in the quality scores.
+If you're working with data generated roughly in 2020 or earlier, you may need to know the [PHRED offset](https://scikit.bio/docs/latest/generated/skbio.io.format.fastq.html#quality-score-variants) used in the quality scores.
 As discussed in [](#import-explanation), this is required to accurately interpret the quality scores in your fastq files, and this information is not present in the fastq files themselves - so the only way QIIME 2 can know is if you explicitly provide that information.
 For most modern sequencing data, the PHRED offset is 33, but for some legacy data it may be 64.
 
@@ -267,178 +265,10 @@ Alternatives:
 If you have a feature table in a format that is not one of the two listed above, [we're working on additional options for importing](https://github.com/qiime2/q2-types/issues/140).
 In the meantime, see [forum posts on this topic](https://forum.qiime2.org/search?q=tag%3Afeature-table%20%23import%20order%3Alikes).
 
-<!--
-### Multiplexed sequence data
-
-#### "EMP protocol" multiplexed paired-end fastq
-
-##### Format description
-
-Paired-end "[Earth Microbiome Project (EMP) protocol](http://www.earthmicrobiome.org/protocols-and-standards/)" formatted reads should have three `fastq.gz` files total:
-
-1.  one `forward.fastq.gz` file that contains the forward sequence
-    reads,
-2.  one `reverse.fastq.gz` file that contains the reverse sequence
-    reads,
-3.  one `barcodes.fastq.gz` file that contains the associated barcode
-    reads
-
-In this format, sequence data is still multiplexed (i.e. you have only one forward and one reverse `fastq.gz` file containing raw data for all of your samples).
-
-Because you are importing multiple files in a directory, the filenames `forward.fastq.gz`, `reverse.fastq.gz`, and `barcodes.fastq.gz` are *required*.
-You may need to rename the files obtained from your sequencing center to use these file names.
-
-If those three files are in a directory called `my-sequence-data`, your import command would look like the following:
-
-:::
-qiime tools import \
-  --type EMPPairedEndSequences \
-  --input-path my-sequence-data \
-  --output-path emp-paired-end-sequences.qza
-:::
-
-### Sequences without quality information (i.e. FASTA)
-
-QIIME 2 currently supports importing the QIIME 1 `seqs.fna` file\_
-format, which consists of a single FASTA file with exactly two lines per
-record: header and sequence. Each sequence must span exactly one line
-and cannot be split across multiple lines. The ID in each header must
-follow the format `<sample-id>_<seq-id>`. `<sample-id>` is the
-identifier of the sample the sequence belongs to, and `<seq-id>` is an
-identifier for the sequence *within* its sample.
-
-An example of importing and dereplicating this kind of data can be found
-in the `OTU Clustering tutorial <otu-clustering>`{.interpreted-text
-role="doc"}.
-
-Other FASTA formats like FASTA files with differently formatted sequence
-headers or per-sample demultiplexed FASTA files (i.e. one FASTA file per
-sample) are not currently supported.
-
-### Per-feature unaligned sequence data (i.e., representative FASTA sequences)
-
-#### Format description
-
-Unaligned sequence data is imported from a FASTA formatted file
-containing DNA sequences that are not aligned (i.e., do not contain
-[-]{.title-ref} or [.]{.title-ref} characters). The sequences may
-contain degenerate nucleotide characters, such as `N`, but some QIIME 2
-actions may not support these characters. See the [scikit-bio FASTA
-format
-description](http://scikit-bio.org/docs/latest/generated/skbio.io.format.fasta.html#fasta-format)
-for more information about the FASTA format.
-
-##### Obtaining example data
-
-::: {.download url="https://data.qiime2.org/2025.4/tutorials/importing/sequences.fna" saveas="sequences.fna"}
-:::
-
-#### Importing data
-
-::: command-block
-qiime tools import \--input-path sequences.fna \--output-path
-sequences.qza \--type \'FeatureData\[Sequence\]\'
-:::
-
-### Per-feature aligned sequence data (i.e., aligned representative FASTA sequences)
-
-#### Format description
-
-Aligned sequence data is imported from a FASTA formatted file containing
-DNA sequences that are aligned to one another. All aligned sequences
-must be exactly the same length. The sequences may contain degenerate
-nucleotide characters, such as `N`, but some QIIME 2 actions may not
-support these characters. See the [scikit-bio FASTA format
-description](http://scikit-bio.org/docs/latest/generated/skbio.io.format.fasta.html#fasta-format)
-for more information about the FASTA format.
-
-##### Obtaining example data
-
-::: {.download url="https://data.qiime2.org/2025.4/tutorials/importing/aligned-sequences.fna" saveas="aligned-sequences.fna"}
-:::
-
-#### Importing data
-
-::: command-block
-qiime tools import \--input-path aligned-sequences.fna \--output-path
-aligned-sequences.qza \--type \'FeatureData\[AlignedSequence\]\'
-:::
-
-### Feature table data {#importing feature tables}
-
-You can also import pre-processed feature tables into QIIME 2.
-
-#### BIOM v1.0.0
-
-##### Format description
-
-See the [BIOM v1.0.0 format
-specification](http://biom-format.org/documentation/format_versions/biom-1.0.html)
-for details.
-
-###### Obtaining example data
-
-::: {.download url="https://data.qiime2.org/2025.4/tutorials/importing/feature-table-v100.biom" saveas="feature-table-v100.biom"}
-:::
-
-##### Importing data
-
-::: command-block
-qiime tools import \--input-path feature-table-v100.biom \--type
-\'FeatureTable\[Frequency\]\' \--input-format BIOMV100Format
-\--output-path feature-table-1.qza
-:::
-
-#### BIOM v2.1.0
-
-##### Format description
-
-See the [BIOM v2.1.0 format
-specification](http://biom-format.org/documentation/format_versions/biom-2.1.html)
-for details.
-
-###### Obtaining example data
-
-::: {.download url="https://data.qiime2.org/2025.4/tutorials/importing/feature-table-v210.biom" saveas="feature-table-v210.biom"}
-:::
-
-##### Importing data
-
-::: command-block
-qiime tools import \--input-path feature-table-v210.biom \--type
-\'FeatureTable\[Frequency\]\' \--input-format BIOMV210Format
-\--output-path feature-table-2.qza
-:::
-
-### Phylogenetic trees
-
-#### Format description
-
-Phylogenetic trees are imported from newick formatted files. See the
-[scikit-bio newick format
-description](http://scikit-bio.org/docs/latest/generated/skbio.io.format.newick.html)
-for more information about the newick format.
-
-##### Obtaining example data
-
-::: {.download url="https://data.qiime2.org/2025.4/tutorials/importing/unrooted-tree.tre" saveas="unrooted-tree.tre"}
-:::
-
-#### Importing data
-
-::: command-block
-qiime tools import \--input-path unrooted-tree.tre \--output-path
-unrooted-tree.qza \--type \'Phylogeny\[Unrooted\]\'
-:::
-
-If you have a rooted tree, you can use `--type 'Phylogeny[Rooted]'`
-instead.
--->
-
 ## Importing metadata (tl;dr: metadata doesn't get imported)
 
 Sample metadata and feature metadata don't need to be imported, but rather can be loaded and used directly from `.tsv` files.
-To learn more about metadata in QIIME 2, refer to refer to [*Using QIIME 2*'s Metadata file format](xref:using-rachis-target#metadata-formatting-reference).
+To learn more about metadata in QIIME 2, refer to [*Using QIIME 2*'s Metadata file format](xref:using-rachis-target#metadata-formatting-reference).
 
 [^import-statistics]: It would be possible for us to compile this information because imports are recorded in data provenance, and we could assess that across the user community when provenance is parsed by [QIIME 2 View](https://view.qiime2.org).
  To date though, we've never collected usage information (or any other data) through QIIME 2 View.

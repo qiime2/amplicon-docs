@@ -227,9 +227,6 @@ We look forward to seeing you there!
 [^developing-plugins]: If you become interested in building and distributing your own plugins, for marker gene or any other type of analysis, you can refer to our developer manual, [*Developing with `rachis`*](https://develop.rachis.org).
   *Developing with `rachis`* was previously called *Developing with QIIME 2*.
 
-[^power-user]: When you're ready to learn more about how `rachis` works, and how you can leverage it to become a QIIME 2 power user, you can refer to our book on that topic, [*Using `rachis`*](https://use.rachis.org).
-  *Using `rachis`* provides information that is relevant across all distributions and plugins, not just QIIME 2.
-
 [^provenance-in-artifacts]: Data provenance is some of the metadata that is stored alongside your data in `.qza` and `.qzv` files.
   Retaining provenance information without a centralized database is one of the reasons why QIIME 2 produces `.qza` and `.qzv` files, as opposed to just outputting data on its own (e.g., in `.fasta` or `.biom` files).
 

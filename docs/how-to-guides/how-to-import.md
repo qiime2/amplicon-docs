@@ -268,10 +268,10 @@ In the meantime, see [forum posts on this topic](https://forum.qiime2.org/search
 ## Importing metadata (tl;dr: metadata doesn't get imported)
 
 Sample metadata and feature metadata don't need to be imported, but rather can be loaded and used directly from `.tsv` files.
-To learn more about metadata in QIIME 2, refer to [*Using QIIME 2*'s Metadata file format](xref:using-rachis-target#metadata-formatting-reference).
+To learn more about metadata in QIIME 2, refer to [*Using `rachis`*'s Metadata file format](xref:using-rachis-target#metadata-formatting-reference).
 
-[^import-statistics]: It would be possible for us to compile this information because imports are recorded in data provenance, and we could assess that across the user community when provenance is parsed by [QIIME 2 View](https://view.qiime2.org).
- To date though, we've never collected usage information (or any other data) through QIIME 2 View.
+[^import-statistics]: It would be possible for us to compile this information because imports are recorded in data provenance, and we could assess that across the user community when provenance is parsed by [rachis-view](https://view.rachis.org).
+ To date though, we've never collected usage information (or any other data) through rachis-view.
 
 [^individual-omics]: If your feature table integrates different -omics data types, specialized methods may be required.
  Best to reach out on the forum for input here.

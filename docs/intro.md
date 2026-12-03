@@ -23,9 +23,9 @@ If you're already familiar with microbiome analysis but new to QIIME 2, we recom
 :::
 
 :::{dropdown} Where can I find reference materials or other resources?
-If you're looking for reference material on the plugins and actions installed in the QIIME 2 amplicon distribution, see [](#available-plugins).
-If you're looking for data resources, such as pre-trained taxonomic classifiers, see [*Data Resources* on the QIIME 2 Library](https://library.qiime2.org/data-resources) website.
-If you're looking for other tools available for the QIIME 2 Framework (Q2F), see [*Plugins* on the QIIME 2 Library](https://library.qiime2.org/plugins).
+If you're looking for reference material on the plugins and actions installed in QIIME 2, see [](#available-plugins).
+If you're looking for data resources, such as pre-trained taxonomic classifiers, see [*Data Resources* on the rachis-library](https://library.rachis.org/data-resources).
+If you're looking for other tools available for use with QIIME 2, see [*Plugins* on the rachis-library](https://library.rachis.org/plugins).
 :::
 
 :::{dropdown} How should I prepare my metadata?
@@ -91,7 +91,7 @@ Initial support for the development of QIIME 2 was provided through a [grant](ht
 ## Citing QIIME 2
 
 If you use QIIME 2 in your work, please cite [Bolyen, Rideout, Dillon, Bokulich, et al (2019)](https://doi.org/10.1038/s41587-019-0209-9), as well as the underlying tools that are used by QIIME 2.
-To get a list of citations that are specifically relevant to a QIIME 2 Result you created (i.e., a `.qza` or `.qzv`), load that Result with [QIIME 2 View](https://view.qiime2.org) and navigate to the *Citations* tab.
+To get a list of citations that are specifically relevant to a QIIME 2 Result you created (i.e., a `.qza` or `.qzv`), load that Result with [rachis-view](https://view.rachis.org) and navigate to the *Citations* tab.
 
 ## License
 

@@ -16,7 +16,7 @@ If you use decontam through `q2-quality-control` in your work, please cite the [
 ## QIIME 2 Basics
 
 If you're completely new to QIIME 2, we recommend reading [Getting Started with QIIME 2](#getting-started) to familiarize yourself with concepts that may be helpful.
-To install QIIME 2 or MOSHPIT, both of which will include the `q2-quality-control` decontam functionality by default, follow the instructions [here](https://library.qiime2.org/quickstart).
+To install QIIME 2 or MOSHPIT, both of which will include the `q2-quality-control` decontam functionality by default, follow the instructions [here](https://library.rachis.org/quickstart).
 
 ## Installation and base actions
 
@@ -224,7 +224,7 @@ To remove the contaminant features actions in the `q2-feature-table` plugin can 
 Below, SQLite syntax is used in the `where` parameter to filter features.
 The steps remove features and corresponding sequences whose decontam scores fall below the 0.1 threshold.
 This allows accurate and contaminant-free downstream analysis.
-More information about the `q2-feature-table` plugin is available here [here](https://library.qiime2.org/plugins/qiime2/q2-feature-table/overview).
+More information about the `q2-feature-table` plugin is available here [here](https://library.rachis.org/plugins/qiime2/q2-feature-table/overview).
 
 :::{describe-usage}
 comb_decontam_scores_md = use.view_as_metadata(

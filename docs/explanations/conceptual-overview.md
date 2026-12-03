@@ -52,7 +52,7 @@ In the flowcharts below:
 Just a few more **important points** before we go further:
 
 1. The guide below is not exhaustive by any means.
-   It only covers some of the chief actions in the QIIME 2 amplicon distribution.
+   It only covers some of the chief actions in QIIME 2.
    There are many more actions and plugins to discover.
    Curious to learn more?
    Refer to [](#available-plugins), or if you're working on the command line, call `qiime --help`.
@@ -442,7 +442,7 @@ However, this is only the beginning, and there are so many more advanced analyse
 
 Flowchart of "downstream" analysis workflows in QIIME 2.
 **Note: [This figure needs some updates](https://github.com/qiime2/amplicon-docs/issues/7).
-Specifically, gneiss was deprecated and is no longer part of the *amplicon distribution*.
+Specifically, gneiss was deprecated and is no longer part of QIIME 2.
 :::
 
 We are only going to give a brief overview, since several of these analyses

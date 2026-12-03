@@ -23,7 +23,7 @@ If you're already familiar with microbiome analysis but new to QIIME 2, we recom
 :::
 
 :::{dropdown} Where can I find reference materials or other resources?
-If you're looking for reference material on the plugins and actions installed in the QIIME 2 amplicon distribution, see [](#available-plugins).
+If you're looking for reference material on the plugins and actions installed in QIIME 2, see [](#available-plugins).
 If you're looking for data resources, such as pre-trained taxonomic classifiers, see [*Data Resources* on the rachis-library](https://library.rachis.org/data-resources).
 If you're looking for other tools available for use with QIIME 2, see [*Plugins* on the rachis-library](https://library.rachis.org/plugins).
 :::

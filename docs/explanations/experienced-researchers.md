@@ -255,7 +255,7 @@ In both cases, we consider the trees to be rough estimates of the evolutionary r
 ## Analyzing data and gaining insight into your microbiomes!
 
 Relevant plugins:
-- [Many in the amplicon distribution](#available-plugins)
+- [Many in QIIME 2](#available-plugins)
 - [Many more on the rachis-library](https://library.rachis.org/plugins)
 
 At this point, you should be ready to analyze your feature table to answer your scientific questions.
@@ -277,7 +277,7 @@ Some of those include:
 
 ## A library of plugins
 
-The amplicon distribution is intended as a base of stable analytic functionality for microbiome marker gene analysis, but there are many other plugins that you can install in your amplicon distribution deployment that expand its functionality.
+QIIME 2 is intended as a base of stable analytic functionality for microbiome marker gene analysis, but there are many other plugins that you can install in your QIIME 2 deployment that expand its functionality.
 These plugins can generally be found on the [rachis-library](https://library.rachis.org/plugins) and/or the [Community Contributions](https://forum.qiime2.org/c/community-contributions/15) category on the QIIME 2 Forum.
 Some cool new plugins (as of 28 February 2025) include:
 

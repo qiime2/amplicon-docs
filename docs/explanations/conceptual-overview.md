@@ -10,7 +10,7 @@ For experienced users who are already well versed in microbiome analysis (and th
 
 :::{note}
 If you haven't already read [](#getting-started), we recommend starting there.
-Some technical terminology related to the QIIME 2 Framework (Q2F) used in this document is introduced there.
+Some technical terminology related to `rachis` used in this document is introduced there.
 :::
 
 Welcome all newcomers! 👋
@@ -66,11 +66,11 @@ Just a few more **important points** before we go further:
    Nor is there a "QIIME 2" approach.
    *Many paths lead from the foot of the mountain...* ⛰️
    Many of the plugins and actions in QIIME 2 wrap independent software or pre-existing methods.
-   The QIIME 2 Framework (Q2F), discussed in [*Using QIIME 2*](https://use.qiime2.org), is the glue that makes the magic happen.
+   `rachis`, discussed in [*Using `rachis`*](https://use.rachis.org), is the glue that makes the magic happen.
 1. Do not forget to cite appropriately!
    Unsure what to cite?
    To see the a plugin or method's relevant citations, refer its help text.
-   Or, better yet, view an artifact or visualization using [QIIME 2 View](https://view.qiime2.org).
+   Or, better yet, view an artifact or visualization using [rachis-view](https://view.rachis.org).
    The "citations" tab will contain information on **all** relevant citations used for the generation of that file.
    Groovy.
    😎
@@ -248,7 +248,7 @@ We will not discuss all actions of this plugin in detail here (some are mentione
 :::{tip} Reviewing information about observed sequences
 :label: overview-tabulate-seqs
 A very useful pair of actions here are `summarize` and `tabulate-seqs`: when used together, these allow you to generate a summary of which sequences were observed how many times and in how many samples.
-See an example from the gut-to-soil axis study [here](https://view.qiime2.org/visualization/?src=https://zenodo.org/api/records/13887457/files/asv-seqs-ms10.qzv/content).
+See an example from the gut-to-soil axis study [here](https://view.rachis.org/visualization/?src=https://zenodo.org/api/records/13887457/files/asv-seqs-ms10.qzv/content).
 After taxonomically annotating the sequences (coming up next!) you can integrate that information in this report as well.
 
 This is a little advanced, so don't worry if you're not able to answer this yet: referring to the help text of the `summarize` and `tabulate-seqs` actions, which output(s) of `summarize` would be passed as which input(s) to `tabulate-seqs`?
@@ -299,7 +299,7 @@ Classifier training is **reference database- and marker-gene-specific** and only
 If you're working with an uncommon marker gene, you may need to train your own feature classifier.
 This is possible following the steps in *Training a taxonomic classifier* in the [](#gut-to-soil-tutorial) and in the [RESCRIPt tutorials](https://github.com/bokulich-lab/RESCRIPt#using-rescript).
 The [`rescript` plugin](#q2-plugin-rescript) also contains many tools that can be useful in preparing reference data for training classifiers.
-Most users don't need to train their own classifiers however, as the QIIME 2 developers [provide classifiers to the public for common marker genes in the QIIME 2 Library](https://library.qiime2.org/data-resources).
+Most users don't need to train their own classifiers however, as the QIIME 2 developers [provide classifiers to the public for common marker genes in the rachis-library](https://library.rachis.org/data-resources).
 🎅🎁🎅🎁🎅🎁
 
 % TODO: link the "Training a taxonomic classifier" section of the embedded gut-to-soil tutorial directly once mystmd keeps headings' labels in embedded content (today they get generated ids); issue to be filed with the MyST team.
@@ -308,7 +308,7 @@ Most users don't need to train their own classifiers however, as the QIIME 2 dev
 Typical Naive Bayes classifiers treat all reference sequences as being equally likely to be observed in a sample.
 [Environment-weighted taxonomic classifiers](https://doi.org/10.1038/s41467-019-12669-6), on the other hand, use public microbiome data to weight taxa by their past frequency of being observed in specific sample types.
 This can improve the accuracy and the resolution of marker gene classification, and we recommend using weighted classifiers when possible.
-You can find environment-weighted classifiers [for 16S rRNA in the QIIME 2 Library](https://library.qiime2.org/data-resources).
+You can find environment-weighted classifiers [for 16S rRNA in the rachis-library](https://library.rachis.org/data-resources).
 If the environment type that you're studying isn't one of the ones that pre-trained classifiers are provided for, the "diverse weighted" classifiers may still be relevant.
 These are trained on weights from multiple different environment types, and have been shown to perform better than classifiers that assume equal weights for all taxa.
 
@@ -483,7 +483,7 @@ have their own in-depth guides:
    🙃
 
 And that's just a brief overview!
-QIIME 2 continues to grow, so stay tuned for more plugins in future releases 📻, and keep your [eyes peeled](https://library.qiime2.org) for [stand-alone plugins](xref:rachis-glossary-target#term-stand-alone-plugin) that will continue to expand the functionality availability in QIIME 2.
+QIIME 2 continues to grow, so stay tuned for more plugins in future releases 📻, and keep your [eyes peeled](https://library.rachis.org) for [stand-alone plugins](xref:rachis-glossary-target#term-stand-alone-plugin) that will continue to expand the functionality availability in QIIME 2.
 
 A good next step is to work through the [](#gut-to-soil-tutorial), if you haven't done so already.
 That will help you learn how to actually use all of the functionality discussed here on real microbiome sequence data.

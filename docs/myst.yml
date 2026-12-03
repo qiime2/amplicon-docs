@@ -10,9 +10,9 @@ project:
     # To autogenerate a Table of Contents, run "jupyter book init --write-toc"
     references:
         rachis-glossary-target: https://news.rachis.org/en/latest/
-        rachis-library-target: https://library.qiime2.org
-        developing-with-rachis-target: https://develop.qiime2.org/en/latest/
-        using-rachis-target: https://use.qiime2.org/en/latest/
+        rachis-library-target: https://library.rachis.org
+        developing-with-rachis-target: https://develop.rachis.org/en/latest/
+        using-rachis-target: https://use.rachis.org/en/latest/
         gut-to-soil-target: https://gut-to-soil-tutorial.readthedocs.io/en/latest/
         moving-pictures-target: https://moving-pictures-tutorial.readthedocs.io/en/latest/
 

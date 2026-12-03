@@ -27,7 +27,7 @@ Furthermore, by wrapping tools into a common framework, **data processing pipeli
 With QIIME 2, most data processing workflows can be consolidated into one (or a few) bash scripts, reducing the number of different programs or executables you need to call and the number of re-formatting data steps that are necessary.
 
 Finally, QIIME 2 is **open-source, free for all use (including commercial), and specifically designed for experienced researchers to contribute and expand the reach of their work.**
-Any tool can be integrated with QIIME 2 through a plugin, the development of which is documented in [*Developing with QIIME 2*](https://develop.qiime2.org), a free online book.
+Any tool can be integrated with QIIME 2 through a plugin, the development of which is documented in [*Developing with `rachis`*](https://develop.rachis.org), a free online book.
 Writing a QIIME 2 plugin for your methods is a great way to get your methods in the hands of thousands of users around the world, and there are many benefits to building plugins.
 
 ### Pro-tips for power users
@@ -65,7 +65,7 @@ QIIME 2 has little in the way of opinions in terms of how your metadata must be 
 Briefly, the data should be in a tab-separated text file (`.tsv`), where the first row contains metadata column headers, and the first column contains sample ids.
 Sample ids must be unique, and the column header for the first column should be `sample-id` or `id` (there are a few other options as well).
 
-The metadata file format is defined in *Using QIIME 2* [here](xref:using-rachis-target#metadata-formatting-reference).
+The metadata file format is defined in *Using `rachis`* [here](xref:using-rachis-target#metadata-formatting-reference).
 You can find an example in *Reviewing sample metadata and running a QIIME 2 command* in the [*Gut-to-Soil Tutorial*](#gut-to-soil-tutorial).
 
 % TODO: link that section of the embedded gut-to-soil tutorial directly once mystmd keeps headings' labels in embedded content (today they get generated ids); issue to be filed with the MyST team.
@@ -228,7 +228,7 @@ The first approach involves aligning reads to reference databases directly:
 
 The second approach uses a machine learning classifier to assign likely taxonomies to reads, and can be used through [`classify-sklearn`](q2-method-feature-classifier-classify-sklearn).
 This method needs a pre-trained model to classify the sequences.
-You can either download one of the pre-trained taxonomy classifiers from our [data resources page](https://library.qiime2.org/data-resources), or train one yourself as described in *Training a taxonomic classifier* in the [*Gut-to-Soil Tutorial*](#gut-to-soil-tutorial) and in the [RESCRIPt tutorials](https://github.com/bokulich-lab/RESCRIPt#using-rescript).
+You can either download one of the pre-trained taxonomy classifiers from our [data resources page](https://library.rachis.org/data-resources), or train one yourself as described in *Training a taxonomic classifier* in the [*Gut-to-Soil Tutorial*](#gut-to-soil-tutorial) and in the [RESCRIPt tutorials](https://github.com/bokulich-lab/RESCRIPt#using-rescript).
 [`rescript`](#q2-plugin-rescript) provides many utilities that can help you access and prepare data for use in building your own taxonomic reference databases and classifiers.
 
 % TODO: link the "Training a taxonomic classifier" section of the embedded gut-to-soil tutorial directly once mystmd keeps headings' labels in embedded content (today they get generated ids); issue to be filed with the MyST team.
@@ -256,7 +256,7 @@ In both cases, we consider the trees to be rough estimates of the evolutionary r
 
 Relevant plugins:
 - [Many in the amplicon distribution](#available-plugins)
-- [Many more on the QIIME 2 Library](https://library.qiime2.org/plugins)
+- [Many more on the rachis-library](https://library.rachis.org/plugins)
 
 At this point, you should be ready to analyze your feature table to answer your scientific questions.
 QIIME 2 offers multiple built-in functions to analyze your data.
@@ -278,14 +278,14 @@ Some of those include:
 ## A library of plugins
 
 The amplicon distribution is intended as a base of stable analytic functionality for microbiome marker gene analysis, but there are many other plugins that you can install in your amplicon distribution deployment that expand its functionality.
-These plugins can generally be found on the [QIIME 2 Library](https://library.qiime2.org/plugins) and/or the [Community Contributions](https://forum.qiime2.org/c/community-contributions/15) category on the QIIME 2 Forum.
+These plugins can generally be found on the [rachis-library](https://library.rachis.org/plugins) and/or the [Community Contributions](https://forum.qiime2.org/c/community-contributions/15) category on the QIIME 2 Forum.
 Some cool new plugins (as of 28 February 2025) include:
 
 - [`q2-kmerizer`](https://github.com/bokulich-lab/q2-kmerizer): Enables diversity calculations that approximate those of phylogenetic methods without the use of a phylogenetic tree ([](https://doi.org/10.1128/msystems.01550-24)).
  This is useful when building a tree is too computationally expensive, or you're not confident that you have one that's reliable.
  Pretty neat!
-- [`q2-micom`](https://library.qiime2.org/plugin/micom-dev/q2-micom): Enables inference of metabolic interactions in gut microbiome data using MICOM ([](https://doi.org/10.1128/mSystems.00606-19)).
-- [`q2-boots`](https://library.qiime2.org/plugin/caporaso-lab/q2-boots): Supports bootstrapped and rarefaction-based diversity calculations with an interface that mirrors those in [`q2-diversity`](#q2-plugin-diversity) ([](https://doi.org/10.12688/f1000research.156295.1)).
+- [`q2-micom`](https://library.rachis.org/plugins/micom-dev/q2-micom): Enables inference of metabolic interactions in gut microbiome data using MICOM ([](https://doi.org/10.1128/mSystems.00606-19)).
+- [`q2-boots`](https://library.rachis.org/plugins/caporaso-lab/q2-boots): Supports bootstrapped and rarefaction-based diversity calculations with an interface that mirrors those in [`q2-diversity`](#q2-plugin-diversity) ([](https://doi.org/10.12688/f1000research.156295.1)).
  This produces averaged alpha and beta diversity results across a user-defined number of bootstrapping or rarefaction iterations, such that these results can be used anywhere that individual alpha and beta diversity results can be used.
  Don't like the idea of throwing away data to support even sampling?
  `q2-boots` allows you to make diversity estimates based on all of your data.

@@ -43,7 +43,7 @@ You can find more information about `rachis` at https://rachis.org.
 
 QIIME 2, and other tools such as [MOSHPIT](https://moshpit.qiime2.org) (formerly referred to as the *QIIME 2 metagenome distribution*) and [genome-sampler](https://genome-sampler.readthedocs.io/), are technically *built on top of `rachis`*.
 Outside of the analytic functionality, much of what makes these distributions and other tools so powerful is inherited from `rachis` - for example, things like data provenance tracking and the support for multiple interfaces.
-If you want to learn more about how `rachis` works, and how you can leverage it to become a QIIME 2 power user, you can refer to our book on that topic, [Using `rachis`](https://use.rachis.org)[^using-qiime2-rename].
+If you want to learn more about how `rachis` works, and how you can leverage it to become a QIIME 2 power user, you can refer to our book on that topic, [*Using `rachis`*](https://use.rachis.org)[^using-qiime2-rename].
 *Using `rachis`* provides information that is relevant across all `rachis` distributions (QIIME 2, MOSHPIT) and stand-alone tools like [genome-sampler](https://genome-sampler.readthedocs.io/).
 
 🐦‍⬛ 🪓 🦁
@@ -225,7 +225,7 @@ The [QIIME 2 Forum](https://forum.qiime2.org) is where you can get free technica
 We look forward to seeing you there!
 
 [^developing-plugins]: If you become interested in building and distributing your own plugins, for marker gene or any other type of analysis, you can refer to our developer manual, [*Developing with `rachis`*](https://develop.rachis.org).
-*Developing with `rachis`* was previously called *Developing with QIIME 2*.
+  *Developing with `rachis`* was previously called *Developing with QIIME 2*.
 
 [^power-user]: When you're ready to learn more about how `rachis` works, and how you can leverage it to become a QIIME 2 power user, you can refer to our book on that topic, [*Using `rachis`*](https://use.rachis.org).
   *Using `rachis`* provides information that is relevant across all distributions and plugins, not just QIIME 2.

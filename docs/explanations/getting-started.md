@@ -19,8 +19,8 @@ Your main source for discovery and installation instructions for plugins not inc
 :::{note} Disambiguation: QIIME 2 Framework and MOSHPIT and `rachis`; oh my...
 :class: dropdown
 
-To improve clarity, we [recently renamed the *QIIME 2 Framework*](https://news.rachis.org/en/latest/2025-10-23-q2f-transition/) (which was sometimes referred to as Q2F) as `rachis`.
-Q2F was different than QIIME 2 - we haven't renamed QIIME 2.
+To improve clarity, we [recently renamed the *QIIME 2 Framework*](https://news.rachis.org/en/latest/2025-10-23-q2f-transition/) as `rachis`.
+The QIIME 2 Framework (sometimes referred to as Q2F) was different than QIIME 2 - we haven't renamed QIIME 2.
 If you're a new user, or even a long-time user, you can safely skip this disambiguation section unless you're confused about these names, or are interested in what we changed.
 
 % xref:rachis-news-target#q2f-transition

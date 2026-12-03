@@ -19,9 +19,9 @@ Your main source for discovery and installation instructions for plugins not inc
 :::{note} Disambiguation: QIIME 2 Framework and MOSHPIT and `rachis`; oh my...
 :class: dropdown
 
-To improve clarity, we are currently (November 2025) in the process of [renaming the *QIIME 2 Framework*](https://news.rachis.org/en/latest/2025-10-23-q2f-transition/) (which was sometimes referred to as Q2F).
-Q2F is different than QIIME 2 - we're  not renaming QIIME 2.
-If you're a new user, or even a long-time user, you can safely skip this disambiguation section unless you're confused about these names, or are interested in what we're changing.
+To improve clarity, we [recently renamed the *QIIME 2 Framework*](https://news.rachis.org/en/latest/2025-10-23-q2f-transition/) (which was sometimes referred to as Q2F) as `rachis`.
+Q2F was different than QIIME 2 - we haven't renamed QIIME 2.
+If you're a new user, or even a long-time user, you can safely skip this disambiguation section unless you're confused about these names, or are interested in what we changed.
 
 % xref:rachis-news-target#q2f-transition
 
@@ -31,20 +31,20 @@ This resulted in our developing unique functionality including our [data provena
 Much of this functionality is not unique to microbiome marker gene analysis, but rather general to biological data science, and as result the scope of QIIME 2 became broader than when we started.
 
 What most people think of as "QIIME 2" is what we've referred to in our documentation as the *amplicon distribution of QIIME 2*, or simply the *amplicon distribution*.
-For clarity, going forward, we will refer to this as *QIIME 2*.
+For clarity, going forward, we refer to this simply as *QIIME 2*.
 This is the microbiome marker gene analysis toolkit.
 **This documentation site is for *QIIME 2* (formerly the *amplicon distribution*) specifically, and we're going to get to that very shortly.**
 
-*QIIME 2* is built on what we called the QIIME 2 Framework (or *the framework*), and are in the process of rebranding as `rachis`.
-From here on, we'll refer to the QIIME 2 Framework as `rachis`.
+*QIIME 2* is built on what we called the QIIME 2 Framework (or *the framework*), and what we now call `rachis`.
 `rachis` is where the general-purpose functionality exists, including data provenance tracking, the plugin manager, and more.
 There is no microbiome-specific functionality (or even bioinformatics-specific functionality) in `rachis`.
 As an end user, you don't really need to know anything about this, but it's helpful to know that `rachis` exists and is different from QIIME 2 to understand the ecosystem of tools, how they can build on each other, and how they can be used together.
+You can find more information about `rachis` at https://rachis.org.
 
 QIIME 2, and other tools such as [MOSHPIT](https://moshpit.qiime2.org) (formerly referred to as the *QIIME 2 metagenome distribution*) and [genome-sampler](https://genome-sampler.readthedocs.io/), are technically *built on top of `rachis`*.
 Outside of the analytic functionality, much of what makes these distributions and other tools so powerful is inherited from `rachis` - for example, things like data provenance tracking and the support for multiple interfaces.
-If you want to learn more about how `rachis` works, and how you can leverage it to become a QIIME 2 power user, you can refer to our book on that topic, [Using QIIME 2](https://use.rachis.org)[^using-qiime2-rename].
-*Using QIIME 2* provides information that is relevant across all `rachis` distributions (QIIME 2, MOSHPIT) and stand-alone tools like [genome-sampler](https://genome-sampler.readthedocs.io/).
+If you want to learn more about how `rachis` works, and how you can leverage it to become a QIIME 2 power user, you can refer to our book on that topic, [Using `rachis`](https://use.rachis.org)[^using-qiime2-rename].
+*Using `rachis`* provides information that is relevant across all `rachis` distributions (QIIME 2, MOSHPIT) and stand-alone tools like [genome-sampler](https://genome-sampler.readthedocs.io/).
 
 🐦‍⬛ 🪓 🦁
 :::
@@ -77,7 +77,7 @@ For example, a fairly common workflow is to use the command line (rachis-cli) fo
 
 #### Different interface options in tutorials
 
-When you're working with QIIME 2 tutorials, we'll generally provide instructions that enable you to work in different interfaces[^tutorial-interfaces].
+When you're working with QIIME 2 tutorials, we'll generally provide instructions that enable you to work in different interfaces.
 This will look like the following, and you can choose to follow the instructions for the interface that you're currently working with.
 
 :::{describe-usage}
@@ -224,17 +224,15 @@ That document has all of the results pre-generated and linked from the document,
 The [QIIME 2 Forum](https://forum.qiime2.org) is where you can get free technical support and connect with other microbiome researchers.
 We look forward to seeing you there!
 
-[^tutorial-interfaces]: Transitioning all of our tutorials to provide instructions for different interfaces is a work in progress (as of 26 February 2025).
- In the meantime, some may include only command line instructions.
+[^developing-plugins]: If you become interested in building and distributing your own plugins, for marker gene or any other type of analysis, you can refer to our developer manual, [*Developing with `rachis`*](https://develop.rachis.org).
+*Developing with `rachis`* was previously called *Developing with QIIME 2*.
 
-[^developing-plugins]: If you become interested in building and distributing your own plugins, for marker gene or any other type of analysis, you can refer to our developer manual, [Developing with `rachis`](https://develop.rachis.org).
-
-[^power-user]: When you're ready to learn more about how the QIIME 2 Framework works, and how you can leverage it to become a QIIME 2 power user, you can refer to our book on that topic, [Using QIIME 2](https://use.rachis.org).
-  Using QIIME 2 provides information that is relevant across all QIIME 2 distributions and plugins, not just the amplicon distribution.
+[^power-user]: When you're ready to learn more about how `rachis` works, and how you can leverage it to become a QIIME 2 power user, you can refer to our book on that topic, [*Using `rachis`*](https://use.rachis.org).
+  *Using `rachis`* provides information that is relevant across all distributions and plugins, not just QIIME 2.
 
 [^provenance-in-artifacts]: Data provenance is some of the metadata that is stored alongside your data in `.qza` and `.qzv` files.
   Retaining provenance information without a centralized database is one of the reasons why QIIME 2 produces `.qza` and `.qzv` files, as opposed to just outputting data on its own (e.g., in `.fasta` or `.biom` files).
 
 [^choose-your-own-adventure]: It's like a [**Choose Your Own Adventure**](https://en.wikipedia.org/wiki/Choose_Your_Own_Adventure) novel. 🏔️
 
-[^using-qiime2-rename]: For clarity, this will be renamed to something like *Using `rachis`*.
+[^using-qiime2-rename]: *Using `rachis`* was previously called *Using QIIME 2*.

@@ -3,6 +3,7 @@ autodoc:
 
 html:
 	cd docs && Q2DOC_BASE_COMMAND='qiime' jupyter book build --html
+	python add_plausible.py docs/_build/html
 	cp -r docs/data/ docs/_build/html/data/
 	cp 404.html docs/_build/html/404.html
 

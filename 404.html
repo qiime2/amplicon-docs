@@ -28,6 +28,12 @@
   Read the Docs takes this page from the default version (`stable`), which the
   direct-upload workflow updates on every push to the newest release branch, so a
   change here reaches production once it is on that branch.
+
+  `make html` copies this page into the build before `add_plausible.py` runs, so
+  it also gets the snippet for the Plausible site docs.qiime2.org (the one part
+  not inline: the tracker loads from stats.rachis.org). Besides the pageview, the
+  first script below records a "404" event with the requested path, which the
+  dashboard shows once the site has a "404" custom-event goal.
 -->
 <html lang="en">
 <head>
@@ -121,6 +127,15 @@
 	</section>
 
 	</div>
+
+<script>
+// Count this visit as a "404" event in Plausible. plausible() comes from the
+// snippet `make html` adds to the head; builds without it (fast-preview, preview)
+// skip this.
+if (window.plausible) {
+	plausible('404', {props: {path: location.pathname}});
+}
+</script>
 
 <script>
 (function () {

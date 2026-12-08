@@ -29,6 +29,7 @@ project:
         - title: Tutorials
           children:
               - file: tutorials/gut-to-soil.md
+              - file: tutorials/cancer-intervention.md
               - file: tutorials/moving-pictures.md
         - title: How To Guides
           children:

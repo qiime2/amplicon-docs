@@ -14,6 +14,7 @@ project:
         developing-with-rachis-target: https://develop.rachis.org/en/latest/
         using-rachis-target: https://use.rachis.org/en/latest/
         gut-to-soil-target: https://gut-to-soil-tutorial.readthedocs.io/en/latest/
+        cancer-intervention-target: https://cancer-intervention-tutorial.readthedocs.io/en/latest/
         moving-pictures-target: https://moving-pictures-tutorial.readthedocs.io/en/latest/
 
     plugins:

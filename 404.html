@@ -24,6 +24,12 @@
   in the script's TUTORIALS table), after checking with a request to this site
   that the page exists in the version being served; for an old plugin page whose
   plugin has no reference page here, it points to the rachis Library instead.
+  Of the Jupyter Book tutorials, only the Cancer Microbiome Intervention Tutorial
+  (/jupyterbooks/cancer-microbiome-intervention-tutorial/...) has a successor, the
+  Cancer Intervention Tutorial: its top page suggests the page here that embeds
+  it (checked the same way), and each chapter or data-preparation notebook the
+  matching section or page of the tutorial's own site (not checked), because the
+  embedded headings have no ids here.
 
   Read the Docs takes this page from the default version (`stable`), which the
   direct-upload workflow updates on every push to the newest release branch, so a
@@ -163,6 +169,32 @@ if (window.plausible) {
 		'qiime2-for-experienced-microbiome-researchers': 'explanations/experienced-researchers/'
 	};
 
+	// The old Cancer Microbiome Intervention Tutorial (/jupyterbooks/<CIT_BOOK>/<page>.html)
+	// and its successor, the Cancer Intervention Tutorial. Its top page, the getting-started
+	// chapter and the citations suggest the page here that embeds it (CIT_PAGE); each other
+	// chapter suggests its section on the tutorial's own site, from the section labels
+	// (cit-<label>, a page without one gets the top of the tutorial page); the notebooks keep
+	// their names under appendices/ there (mystmd drops the 040- prefix).
+	var CIT_BOOK = 'cancer-microbiome-intervention-tutorial';
+	var CIT_PAGE = 'tutorials/cancer-intervention/';
+	var CIT_SITE = 'https://cancer-intervention-tutorial.readthedocs.io/en/stable/';
+	var CIT_CHAPTERS = {
+		'020-tutorial-upstream/010-study-background': '',
+		'020-tutorial-upstream/020-metadata': 'metadata',
+		'020-tutorial-upstream/030-importing': 'importing',
+		'020-tutorial-upstream/040-denoising': 'denoising',
+		'030-tutorial-downstream/010-filtering': 'filtering',
+		'030-tutorial-downstream/020-taxonomy': 'taxonomy',
+		'030-tutorial-downstream/030-phylogeny': 'phylogeny',
+		'030-tutorial-downstream/040-even-sampling': 'even-sampling',
+		'030-tutorial-downstream/050-core-metrics': 'core-metrics',
+		'030-tutorial-downstream/060-alpha-diversity': 'alpha-diversity',
+		'030-tutorial-downstream/070-beta-diversity': 'beta-diversity',
+		'030-tutorial-downstream/080-longitudinal': 'longitudinal',
+		'030-tutorial-downstream/090-provenance': 'provenance'
+	};
+	var CIT_NOTEBOOKS = /^040-appendices\/(convert-and-import-artifacts|sample-and-patient-metadata|human-read-fastq-filter)$/;
+
 	// Old links usually arrive at the top level, where Read the Docs serves the
 	// default version's 404 page. Some arrive under a /<language>/<version>/ prefix
 	// instead: pull-request previews (*.readthedocs.build) serve everything there,
@@ -210,6 +242,8 @@ if (window.plausible) {
 
 	if (top !== 'jupyterbooks') {
 		suggest(rest.replace(/\/index\.html$/, '/').replace(/\.html$/, '/'));
+	} else {
+		suggestCit(rest);
 	}
 
 	// Suggest the current page for an old plugin page (/plugins/available/<plugin>/),
@@ -219,7 +253,7 @@ if (window.plausible) {
 	// anchor only if the plugin's page has that anchor, so the suggestion appears a
 	// moment after the page loads.
 	function suggest(page) {
-		var m, target, url, anchor;
+		var m, target;
 		var plugin = false;
 		if ((m = page.match(/^\/tutorials\/([^\/]+)\/$/)) && TUTORIALS.hasOwnProperty(m[1])) {
 			target = TUTORIALS[m[1]];
@@ -234,6 +268,34 @@ if (window.plausible) {
 		} else {
 			return;
 		}
+		offer(target, plugin);
+	}
+
+	// Suggest the Cancer Intervention Tutorial's page or section for an old page of the
+	// Cancer Microbiome Intervention Tutorial; rest is /<book>, /<book>/ or
+	// /<book>/<page>.html (see CIT_BOOK).
+	function suggestCit(rest) {
+		var m = rest.match(/^\/([^\/]+)(?:\/(.*))?$/);
+		var page, notebook;
+		if (!m || m[1] !== CIT_BOOK) {
+			return;
+		}
+		page = (m[2] || '').replace(/\.html$/, '');
+		notebook = page.match(CIT_NOTEBOOKS);
+		if (CIT_CHAPTERS.hasOwnProperty(page)) {
+			offer(CIT_SITE + 'cancer-intervention-tutorial/' +
+				(CIT_CHAPTERS[page] ? '#cit-' + CIT_CHAPTERS[page] : ''), false);
+		} else if (notebook) {
+			offer(CIT_SITE + 'appendices/' + notebook[1] + '/', false);
+		} else if (/^(index|010-intro\/010-index|040-appendices\/citations)?$/.test(page)) {
+			offer(CIT_PAGE, false);
+		}
+	}
+
+	// Show target as the suggestion: a full URL as it is, a page of this site only if
+	// the version being served has it (with its anchor only if the page has that anchor).
+	function offer(target, plugin) {
+		var url, anchor;
 		if (/^https?:\/\//.test(target)) {
 			show('suggestion', target);
 			return;

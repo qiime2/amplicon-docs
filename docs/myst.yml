@@ -14,6 +14,7 @@ project:
         developing-with-rachis-target: https://develop.qiime2.org/en/2026.10/
         using-rachis-target: https://use.qiime2.org/en/2026.10/
         gut-to-soil-target: https://gut-to-soil-tutorial.readthedocs.io/en/2026.10/
+        cancer-intervention-target: https://cancer-intervention-tutorial.readthedocs.io/en/2026.10/
         moving-pictures-target: https://moving-pictures-tutorial.readthedocs.io/en/2026.10/
 
     plugins:

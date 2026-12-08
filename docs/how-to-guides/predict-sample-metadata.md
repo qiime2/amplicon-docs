@@ -6,7 +6,7 @@ Documentation for using all [plugin](xref:rachis-glossary-target#term-plugin) [a
 :::
 
 :::{note}
-This guide assumes you have installed [QIIME 2](https://qiime2.org) using one of the procedures in the [install documents](#install) and completed the [moving pictures tutorial](#moving-pictures-tutorial).
+This guide assumes you have installed [QIIME 2](https://qiime2.org) using one of the procedures in the [install documents](#install) and completed the [gut-to-soil tutorial](#gut-to-soil-tutorial).
 :::
 
 :::{warning}
@@ -26,7 +26,7 @@ However, any [features](xref:rachis-glossary-target#term-feature) contained in a
 
 Supervised learning classifiers predict the categorical metadata classes of unlabeled samples by learning the composition of labeled training samples.
 For example, we may use a classifier to diagnose or predict disease susceptibility based on stool microbiome composition, or predict sample type as a function of the sequence variants, microbial taxa, or metabolites detected in a sample.
-In this guide, we will use the [moving pictures tutorial data](#moving-pictures-tutorial) to train a classifier that predicts the body site from which a sample was collected.
+In this guide, we will use the [moving pictures tutorial data](https://docs.qiime2.org/en/2026.10/tutorials/moving-pictures/) to train a classifier that predicts the body site from which a sample was collected.
 Download the feature table and sample metadata:
 
 :::{describe-usage}
@@ -270,7 +270,7 @@ How do these methods compare?
 :::{tip} Question.
 Sequence variants are not the only feature data that can be used to train a classifier or regressor.
 Taxonomic composition is another feature type that can be easily created using the tutorial data provided in QIIME 2.
-Try to figure out how this works (hint: you will need to assign taxonomy, as described in the [moving pictures tutorial](#moving-pictures-tutorial), and [collapse taxonomy](#q2-action-taxa-collapse) to create a new feature table).
+Try to figure out how this works (hint: you will need to assign taxonomy, as described in the [gut-to-soil tutorial](#gut-to-soil-tutorial), and [collapse taxonomy](#q2-action-taxa-collapse) to create a new feature table).
 Try using feature tables collapsed to different taxonomic levels.
 How does taxonomic specificity (e.g., species-level is more specific than phylum-level) impact classifier performance?
 :::

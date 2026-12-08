@@ -156,8 +156,8 @@ Flowchart of demultiplexing and denoising workflows in QIIME 2.
 This flowchart describes all demultiplexing steps that are currently possible in QIIME 2, depending on the type of raw data you have imported.
 Usually only one of the different demultiplexing actions available in `q2-demux` or `q2-cutadapt` will be applicable for your data, and that is all you will need.
 
-Read more about demultiplexing and give it a spin with the [](#moving-pictures-tutorial).
-That tutorials covers the Earth Microbiome Project format data.
+Read more about demultiplexing and give it a spin with the [*Moving Pictures* tutorial](https://docs.qiime2.org/en/2026.10/tutorials/moving-pictures/).
+That tutorial covers the Earth Microbiome Project format data.
 
 If instead you have barcodes and primers in-line in your reads, see the [cutadapt tutorials](https://forum.qiime2.org/t/demultiplexing-and-trimming-adapters-from-reads-with-q2-cutadapt/2313) for using the demux methods in `q2-cutadapt`.
 

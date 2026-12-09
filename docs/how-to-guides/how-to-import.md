@@ -7,7 +7,7 @@ It's challenging to compile this though, because I don't have good data on the f
 I'm therefore going to consider this document a work in progress, focusing on compiling the most relevant information in consultation with users and developers, and based on [the most viewed forum posts on importing](https://forum.qiime2.org/tag/import?ascending=false&order=views).
 
 If you have questions about importing that aren't answered here, post to the forum.
-If you think specific examples would be helpful for others, post an issue on the [amplicon-docs issue tracker](https://github.com/qiime2/docs.qiime2.org/issues).
+If you think specific examples would be helpful for others, post an issue on the [QIIME 2 documentation issue tracker](https://github.com/qiime2/docs.qiime2.org/issues).
 Issues should include detailed information (e.g., including small example data that could be used under a CC-BY license, example working import commands, and/or helpful related discussions from the forum or elsewhere).
 (If you don't have this detailed information, starting with a question on the forum is recommended over posting to the issue tracker.)
 :::

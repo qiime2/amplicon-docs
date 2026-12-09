@@ -159,8 +159,6 @@ Both DADA2 and deblur perform quality filtering, denoising, and chimera removal,
 That said, the deblur developers recommend doing an initial quality screen - this is illustrated in *Option 2: Deblur* in the [*Moving Pictures tutorial*](https://docs.qiime2.org/en/2026.10/tutorials/moving-pictures/).
 No quality filtering step is required before running DADA2.
 
-% TODO: link the "Option 2: Deblur" section of the embedded Moving Pictures tutorial directly once mystmd keeps headings' labels in embedded content (today they get generated ids); issue to be filed with the MyST team.
-
 Both methods have an option to truncate your reads to a constant length (which occurs prior to denoising).
 In DADA2, this is the `--p-trunc-len` parameter; in deblur it's the `--p-trim-length` parameter.
 The truncating parameter is optional for both DADA2 and deblur (though if you're using deblur you'll need to specify `--p-trim-length -1` to disable truncation).

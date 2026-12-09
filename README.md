@@ -1,6 +1,9 @@
-# qiime2/amplicon-docs
+# qiime2/docs.qiime2.org
 
-Source for the [QIIME 2 amplicon documentation](https://amplicon-docs.readthedocs.io).
+Source for the [QIIME 2](https://qiime2.org) documentation at https://docs.qiime2.org.
+
+This repository was called `amplicon-docs` until December 2026; GitHub redirects the old name's addresses here.
+The site is still built into the Read the Docs project `amplicon-docs` (`rtd-slug` in `.github/workflows/build-docs.yaml`), and amplicon-docs.qiime2.org and amplicon-docs.readthedocs.io redirect to docs.qiime2.org.
 
 `404.html` is the site's not-found page, including the notice for links into the retired Sphinx docs (`/2024.10/...` and earlier releases, and `/jupyterbooks/...`).
 It is self-contained (inline CSS, JavaScript and logo) because Read the Docs serves it at whatever URL was requested; `make html` copies it to the top of the build output.

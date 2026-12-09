@@ -7,14 +7,14 @@ It's challenging to compile this though, because I don't have good data on the f
 I'm therefore going to consider this document a work in progress, focusing on compiling the most relevant information in consultation with users and developers, and based on [the most viewed forum posts on importing](https://forum.qiime2.org/tag/import?ascending=false&order=views).
 
 If you have questions about importing that aren't answered here, post to the forum.
-If you think specific examples would be helpful for others, post an issue on the [amplicon-docs issue tracker](https://github.com/qiime2/amplicon-docs/issues).
+If you think specific examples would be helpful for others, post an issue on the [amplicon-docs issue tracker](https://github.com/qiime2/docs.qiime2.org/issues).
 Issues should include detailed information (e.g., including small example data that could be used under a CC-BY license, example working import commands, and/or helpful related discussions from the forum or elsewhere).
 (If you don't have this detailed information, starting with a question on the forum is recommended over posting to the issue tracker.)
 :::
 
 :::{note}
 This document currently presents importing using the command line interface only.
-Transitioning of this content to usage examples, which will then present importing through other interfaces, is [pending](https://github.com/qiime2/amplicon-docs/issues/10).
+Transitioning of this content to usage examples, which will then present importing through other interfaces, is [pending](https://github.com/qiime2/docs.qiime2.org/issues/10).
 :::
 
 A QIIME 2 analysis almost always starts with importing data for use in QIIME 2, and this can also unfortunately be one of the most difficult steps of using QIIME 2 for users.

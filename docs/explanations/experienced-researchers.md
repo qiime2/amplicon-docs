@@ -9,7 +9,7 @@ We recommend reading [](#getting-started) before this document, as it provides s
 :::
 
 :::{note}
-General updates are planned for this document (see [](https://github.com/qiime2/amplicon-docs/issues/3)).
+General updates are planned for this document (see [](https://github.com/qiime2/docs.qiime2.org/issues/3)).
 :::
 
 ## Why use QIIME 2?

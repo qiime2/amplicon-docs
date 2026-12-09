@@ -73,7 +73,7 @@ Each serves a different goal for the reader:
 
 This documentation is the result of past, present, and future (🤞) collaborative efforts.
 
-The authors would like to thank [those who have contributed](https://github.com/qiime2/docs/graphs/contributors) to the writing of the original QIIME 2 User Documentation, as well as [those who have contributed to this documentation](https://github.com/qiime2/amplicon-docs/graphs/contributors).
+The authors would like to thank [those who have contributed](https://github.com/qiime2/docs/graphs/contributors) to the writing of the original QIIME 2 User Documentation, as well as [those who have contributed to this documentation](https://github.com/qiime2/docs.qiime2.org/graphs/contributors).
 Some of the content in this documentation is sourced directly from the older material.
 The original QIIME 2 User Documentation is now [archived on Zenodo](https://zenodo.org/records/24082639), and there are instructions in that archive for how to read its content if needed.
 

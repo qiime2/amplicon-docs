@@ -4,8 +4,8 @@
 ::::{margin}
 :::{note} Where is the Moving Pictures tutorial?
 :class: dropdown
-The *Moving Pictures* tutorial has been removed from the [QIIME 2](https://qiime2.org) documentation, and the gut-to-soil tutorial on this page replaces it.
-An outdated version of *Moving Pictures* is still available in the [2026.10 documentation](https://docs.qiime2.org/en/2026.10/tutorials/moving-pictures/).
+The gut-to-soil tutorial on this page replaces the *Moving Pictures* tutorial, which has been retired from the [QIIME 2](https://qiime2.org) documentation after many years of service to the community.
+The final version of *Moving Pictures* is still available in the [2026.10 documentation](https://docs.qiime2.org/en/2026.10/tutorials/moving-pictures/), but we recommend using gut-to-soil as it contains more modern data and methods.
 :::
 ::::
 

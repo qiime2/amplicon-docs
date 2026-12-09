@@ -11,7 +11,6 @@ We recommend that all newcomers read [](#getting-started) for a high-level discu
 
 :::{dropdown} How can I analyze my data with QIIME 2?
 After reading [](#getting-started), we recommend jumping in with the [](#gut-to-soil-tutorial).
-This replaces the *Moving Pictures* tutorial as our recommended starting point for learning to use QIIME 2.
 The [](#gut-to-soil-tutorial) is written for readers who are new to microbiome analysis, and walks through a standard analysis.
 Many users learn QIIME 2 by working through this tutorial and then adapting the commands to run on their own data.
 

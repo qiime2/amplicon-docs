@@ -2,7 +2,7 @@
 # Conceptual overview of marker gene (i.e., amplicon) data analysis
 
 :::{note}
-This document was partially updated in March 2025, but [some improvements should still be made to highlight the most recent methods](https://github.com/qiime2/amplicon-docs/issues/7).
+This document was partially updated in March 2025, but [some improvements should still be made to highlight the most recent methods](https://github.com/qiime2/docs.qiime2.org/issues/7).
 :::
 
 This is a guide for novice QIIME 2 users, and particularly for those who are new to microbiome research.
@@ -441,7 +441,7 @@ However, this is only the beginning, and there are so many more advanced analyse
 :alt: Flowchart of "downstream" analysis workflows in QIIME 2.
 
 Flowchart of "downstream" analysis workflows in QIIME 2.
-**Note: [This figure needs some updates](https://github.com/qiime2/amplicon-docs/issues/7).
+**Note: [This figure needs some updates](https://github.com/qiime2/docs.qiime2.org/issues/7).
 Specifically, gneiss was deprecated and is no longer part of QIIME 2.
 :::
 
